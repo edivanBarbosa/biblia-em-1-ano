@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#faf9f6" />
+  <title>Bíblia em 1 Ano</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TELA 0: ONBOARDING / PONTO DE PARTIDA -->
+    <section id="view-onboarding" class="view-onboarding oculto">
+      <div class="onboard-hero">
+        <div class="onboard-badge">✝</div>
+        <h1>Bíblia em 1 Ano</h1>
+        <p>Organize sua leitura na Bíblia física e grave suas reflexões em voz.</p>
+      </div>
+
+      <div class="onboard-body">
+        <p class="onboard-label">Como você quer começar?</p>
+
+        <button id="btn-comecar-zero" class="btn-app-primario" type="button">
+          Começar do zero (Gênesis 1)
+        </button>
+
+        <button id="btn-abrir-ponto-partida" class="btn-app-secundario" type="button">
+          Já estou lendo — informar onde parei
+        </button>
+
+        <div id="form-ponto-partida" class="form-ponto-partida oculto">
+          <div class="ponto-topo">
+            <strong>Marque onde você já está</strong>
+            <p class="dica-ponto">
+              Toque em um livro para abrir os capítulos e toque em um capítulo para marcar como lido e informar o versículo. Ou use <strong>Marcar livro</strong> para marcar o livro inteiro.
+            </p>
+          </div>
+
+          <div class="filtros-ponto">
+            <button type="button" class="filtro-ponto-btn ativo" data-fp="TODOS">Todos</button>
+            <button type="button" class="filtro-ponto-btn" data-fp="AT">AT (39)</button>
+            <button type="button" class="filtro-ponto-btn" data-fp="NT">NT (27)</button>
+          </div>
+
+          <div id="resumo-ponto-atual" class="resumo-ponto-atual">
+            Nenhum capítulo marcado ainda.
+          </div>
+
+          <div id="lista-ponto-livros" class="lista-ponto-livros"></div>
+
+          <div class="acoes-inicio">
+            <button id="btn-confirmar-ponto" class="btn-app-primario" type="button">
+              Salvar progresso e entrar
+            </button>
+            <button id="btn-cancelar-ponto" class="btn-app-link" type="button">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREA PRINCIPAL DO APP -->
+    <main id="app-main" class="app-main">
+      <!-- ABA 1: INÍCIO -->
+      <section id="tab-inicio" class="tab-view ativa">
+        <header class="app-header-card">
+          <div class="avatar-amarelo">B1</div>
+          <div class="header-info">
+            <h1>Bíblia em 1 Ano</h1>
+            <p id="subtitulo-status">Pronto para a leitura de hoje</p>
+          </div>
+        </header>
+
+        <div id="aviso-biblia" class="aviso-compacto">
+          <span><strong>Bíblia física:</strong> leia no papel e marque aqui.</span>
+          <button id="btn-fechar-aviso" class="btn-x" type="button" aria-label="Fechar aviso">✕</button>
+        </div>
+
+        <section class="card-progresso">
+          <div class="anel-container">
+            <svg class="anel-svg" viewBox="0 0 100 100">
+              <circle class="anel-fundo" cx="50" cy="50" r="42"></circle>
+              <circle id="anel-barra" class="anel-barra" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="anel-texto">
+              <span id="percentual-progresso">0%</span>
+            </div>
+          </div>
+          <div class="progresso-detalhes">
+            <span class="etiqueta">Seu Progresso</span>
+            <strong id="texto-progresso">0 de 1189 caps</strong>
+            <p id="meta-hoje" class="texto-suave">Sugestão: 4 capítulos hoje</p>
+          </div>
+        </section>
+
+        <section class="card-leitura">
+          <div class="card-leitura-topo">
+            <span class="etiqueta">Próxima leitura</span>
+            <button id="btn-ajustar-avanco" class="btn-app-link" type="button">Ajustar onde estou</button>
+          </div>
+          <h2 id="onde-parei">Gênesis — Capítulo 1</h2>
+          <p id="versiculo-salvo-info" class="destaque-versiculo oculto"></p>
+          <button id="btn-concluir-proximo" class="btn-app-primario" type="button">
+            Marcar como lido e gravar voz
+          </button>
+        </section>
+
+        <div class="toggles-card">
+          <div class="toggle-row">
+            <span>Lembrete da Bíblia física</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-aviso" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span>Abrir gravação ao marcar capítulo</span>
+            <label class="switch">
+              <input type="checkbox" id="toggle-auto-voz" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-ir-livros-atalho" class="card-atalho" type="button">
+          <span>Ver todos os 66 livros</span>
+          <span class="seta">→</span>
+        </button>
+      </section>
+
+      <!-- ABA 2: LIVROS -->
+      <section id="tab-livros" class="tab-view">
+        <header class="tab-header">
+          <h2>Livros da Bíblia</h2>
+          <p class="texto-suave">Toque em um livro para marcar os capítulos</p>
+        </header>
+
+        <div class="filtros">
+          <button class="filtro-btn ativo" data-testamento="TODOS" type="button">Todos</button>
+          <button class="filtro-btn" data-testamento="AT" type="button">AT (39)</button>
+          <button class="filtro-btn" data-testamento="NT" type="button">NT (27)</button>
+        </div>
+
+        <div id="lista-livros" class="lista-livros"></div>
+      </section>
+
+      <!-- ABA 3: VOZ -->
+      <section id="tab-voz" class="tab-view">
+        <header class="tab-header">
+          <h2>Reflexões em Voz</h2>
+          <p class="texto-suave">Registre o que chamou sua atenção no capítulo</p>
+        </header>
+
+        <div class="card-voz">
+          <span class="etiqueta">Capítulo selecionado</span>
+          <h3 id="titulo-voz-cap">Gênesis — Capítulo 1</h3>
+          <p class="texto-suave">Fale em voz alta o que você entendeu da leitura na sua Bíblia física.</p>
+
+          <div class="controles-voz">
+            <button id="btn-gravar" class="btn-gravar" type="button">Gravar</button>
+            <button id="btn-parar" class="btn-parar" type="button" disabled>Parar</button>
+          </div>
+
+          <p id="status-gravacao" class="status-gravacao">Pronto para gravar.</p>
+          <div id="player-container" class="player-container"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: AJUSTES -->
+      <section id="tab-ajustes" class="tab-view">
+        <header class="tab-header">
+          <h2>Ajustes do Plano</h2>
+          <p class="texto-suave">Conforto visual, ponto de partida e dados locais</p>
+        </header>
+
+        <div class="card-ajustes">
+          <span class="etiqueta">Aparência de leitura</span>
+          <div class="seletor-temas">
+            <button type="button" class="tema-btn ativo" data-tema="creme">
+              <span class="tema-amostra amostra-creme"></span>
+              <span>Creme</span>
+            </button>
+            <button type="button" class="tema-btn" data-tema="pessego">
+              <span class="tema-amostra amostra-pessego"></span>
+              <span>Pêssego</span>
+            </button>
+            <button type="button" class="tema-btn" data-tema="noturno">
+              <span class="tema-amostra amostra-noturno"></span>
+              <span>Noturno</span>
+            </button>
+          </div>
+          <p class="texto-suave">Tons suaves reduzem o brilho da tela e facilitam leituras prolongadas.</p>
+        </div>
+
+        <div class="card-ajustes">
+          <span class="etiqueta">Progresso e dados</span>
+          <button id="btn-abrir-onboarding-ajuste" class="btn-app-secundario" type="button">
+            Alterar ponto de partida (Já estou lendo)
+          </button>
+          <button id="btn-resetar" class="btn-app-perigo" type="button">
+            Resetar progresso e apagar áudios
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-btn ativo" data-tab="tab-inicio" type="button">
+        <span class="nav-icone">⌂</span>
+        <span class="nav-label">Início</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-livros" type="button">
+        <span class="nav-icone">☰</span>
+        <span class="nav-label">Livros</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-voz" type="button">
+        <span class="nav-icone">●</span>
+        <span class="nav-label">Voz</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-ajustes" type="button">
+        <span class="nav-icone">⚙</span>
+        <span class="nav-label">Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

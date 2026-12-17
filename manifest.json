@@ -1,0 +1,19 @@
+{
+  "name": "Bíblia em 1 Ano",
+  "short_name": "Bíblia 1 Ano",
+  "description": "Organize sua leitura na Bíblia física e grave suas reflexões em voz.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
